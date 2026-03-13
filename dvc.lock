@@ -1,0 +1,57 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python preprocess.py
+    deps:
+    - path: preprocess.py
+      hash: md5
+      md5: 8991d0c06f7d865fc9c67306cf1d67b7
+      size: 1888
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: e8df820a82342b269c50f568b7eb4093
+      size: 629
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 2d7df5d9d3d5882e17a8b0fdaaafa0f4
+      size: 2320
+    - path: data/raw/iris.csv
+      hash: md5
+      md5: 500a0acbd112b7c512929eac892f9864
+      size: 4009
+  train:
+    cmd: python train.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: e8df820a82342b269c50f568b7eb4093
+      size: 629
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 2d7df5d9d3d5882e17a8b0fdaaafa0f4
+      size: 2320
+    - path: train.py
+      hash: md5
+      md5: 032d864ab5c6d8c913168cf0d602bb91
+      size: 1783
+    outs:
+    - path: models/rf_model.pkl
+      hash: md5
+      md5: 09ed0811d5f51b6ff767d6eac5e08c4b
+      size: 159891
+  tune:
+    cmd: python tune.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: e8df820a82342b269c50f568b7eb4093
+      size: 629
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 2d7df5d9d3d5882e17a8b0fdaaafa0f4
+      size: 2320
+    - path: tune.py
+      hash: md5
+      md5: 1723ad77fd8e394fd12d79f4be1a9c30
+      size: 2493

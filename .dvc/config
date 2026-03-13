@@ -1,0 +1,4 @@
+[core]
+    remote = origin
+['remote "origin"']
+    url = https://dagshub.com/MennaSherieff/iris_species_prediction-with-dvc-and-mlflow.dvc
